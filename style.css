@@ -1,0 +1,23 @@
+:root{--bg:#050505;--graphite:#151515;--red:#E50914;--ink:#f2f2f2}
+*{box-sizing:border-box;margin:0}
+html,body{background:var(--bg);color:var(--ink);overflow-x:hidden;font-family:'Sora',system-ui,sans-serif}
+#hero{height:420vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--bg)}
+.car{position:absolute;inset:0;display:grid;place-items:center;transform-origin:50% 66%;will-change:transform}
+.car video{width:100%;height:100%;object-fit:cover;display:block}
+.spill{position:absolute;left:0;right:0;bottom:0;height:46%;opacity:0;pointer-events:none;mix-blend-mode:screen;
+ background:radial-gradient(ellipse 55% 60% at 50% 70%,rgba(229,9,20,.38),transparent 70%)}
+.vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,transparent 45%,rgba(5,5,5,.85) 100%)}
+.title{position:absolute;left:0;right:0;top:20%;text-align:center;padding:0 4vw;pointer-events:none}
+h1{font-family:'Michroma','Sora',sans-serif;font-weight:400;font-size:clamp(1.5rem,9.2vw,8.5rem);letter-spacing:.06em;line-height:1;white-space:nowrap;text-shadow:0 0 40px rgba(229,9,20,.55)}
+h1 span{display:inline-block}
+#sub{margin-top:1.6rem;font-weight:200;font-size:clamp(.7rem,1.6vw,1.1rem);letter-spacing:.55em;padding-left:.55em;color:#cfcfcf}
+#sub::before{content:"";display:block;width:56px;height:1px;background:var(--red);margin:0 auto 1.2rem}
+#xray{position:relative;padding:14vh 0;background:linear-gradient(#050505 0,#9ea3a8 22vh,#dfe2e5 45vh,#c9cdd1 100%)}
+.viewer{width:100%;height:72vh;height:72svh;min-height:380px;position:relative}
+.viewer canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:none}
+.viewer canvas:active{cursor:grabbing}
+@media (orientation:portrait){
+ .car video{width:170vw;max-width:none;height:auto;object-fit:contain;-webkit-mask-image:radial-gradient(ellipse 58% 62% at 50% 50%,#000 52%,transparent 100%);mask-image:radial-gradient(ellipse 58% 62% at 50% 50%,#000 52%,transparent 100%)}
+ .title{top:16%}
+}
