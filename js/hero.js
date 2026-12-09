@@ -1,6 +1,5 @@
 (() => {
   const v = document.getElementById('car-video');
-  const portrait = matchMedia('(orientation:portrait)').matches;
   v.src = innerWidth < 820 ? 'assets/hero-m.mp4' : 'assets/hero.mp4';
   const t = document.getElementById('t');
   t.innerHTML = [...t.textContent].map(c => `<span>${c}</span>`).join('');
@@ -17,8 +16,7 @@
     scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom bottom', scrub: 0.8,
       onUpdate: s => target = Math.min(s.progress / 0.7, 1) * Math.max(dur - 0.05, 0) }
   });
-  tl.fromTo('.car', { scale: portrait ? 1 : 1.25 }, { scale: portrait ? 1.22 : 1.6 }, 0)
-    .fromTo('.spill', { opacity: 0 }, { opacity: 1 }, 0.12)
+  tl.fromTo('.spill', { opacity: 0 }, { opacity: 1 }, 0.12)
     .to('.spill', { opacity: .55 }, 0.8)
     .fromTo('#t span', { opacity: 0, y: 50, filter: 'blur(18px)' },
       { opacity: 1, y: 0, filter: 'blur(0px)', stagger: 0.025, duration: 0.18, ease: 'power2.out' }, 0.55)
