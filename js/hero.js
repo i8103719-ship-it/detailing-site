@@ -4,6 +4,7 @@
   const t = document.getElementById('t');
   t.innerHTML = [...t.textContent].map(c => `<span>${c}</span>`).join('');
   gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true });
   let dur = 0, target = 0, cur = 0;
   v.addEventListener('loadedmetadata', () => dur = v.duration);
   // iOS/Android: разрешаем управление кадрами после первого жеста
@@ -13,7 +14,7 @@
 
   const tl = gsap.timeline({
     defaults: { ease: 'none' },
-    scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom bottom', scrub: 0.8,
+    scrollTrigger: { trigger: '.stage', start: 'top top', end: '+=320%', pin: true, anticipatePin: 1, scrub: 0.8,
       onUpdate: s => target = Math.min(s.progress / 0.7, 1) * Math.max(dur - 0.05, 0) }
   });
   tl.fromTo('.spill', { opacity: 0 }, { opacity: 1 }, 0.12)
