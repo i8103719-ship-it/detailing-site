@@ -14,6 +14,8 @@ a:focus-visible,button:focus-visible,canvas:focus-visible{outline:2px solid #fff
 .car canvas{width:100%;height:100%;display:block}
 .spill{position:absolute;left:0;right:0;bottom:0;height:46%;opacity:0;pointer-events:none;mix-blend-mode:screen;
  background:radial-gradient(ellipse 55% 60% at 50% 70%,rgba(229,9,20,.38),transparent 70%)}
+.cue{position:absolute;left:0;right:0;bottom:calc(5vh + env(safe-area-inset-bottom));text-align:center;font-size:.68rem;letter-spacing:.5em;padding-left:.5em;text-transform:uppercase;color:#bdbdbd;pointer-events:none}
+.cue::after{content:"";display:block;width:1px;height:42px;background:linear-gradient(var(--red),transparent);margin:.9rem auto 0}
 .vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,transparent 45%,rgba(5,5,5,.85) 100%)}
 .title{position:absolute;left:0;right:0;top:18%;text-align:center;padding:0 4vw;pointer-events:none}
 .js .title{opacity:0} /* hero.js включает заголовок и запускает анимацию; без JS класс .js снимается */
