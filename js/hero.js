@@ -17,13 +17,12 @@
   ScrollTrigger.config({ ignoreMobileResize: true });
 
   const imgs = new Array(N);
-  // при reduced-motion показываем один финальный кадр без прокрутки
-  let target = reduce ? N - 1 : 0, cur = target, shown = -1;
+  let target = 0, cur = 0, shown = -1;
   const ready = i => imgs[i] && imgs[i].complete && imgs[i].naturalWidth > 0;
   const src = i => dir + 'f' + String(i + 1).padStart(3, '0') + '.webp';
 
   // очередь загрузки: по 4 кадра параллельно, первый кадр — сразу
-  const order = reduce ? [N - 1] : Array.from({ length: N }, (_, i) => i);
+  const order = Array.from({ length: N }, (_, i) => i);
   let qi = 0, active = 0;
   function pump() {
     while (active < 4 && qi < order.length) {
@@ -56,24 +55,22 @@
 
   // сначала только машина; когда загораются фары (около 28% кадров) — по скроллу появляются буквы
   gsap.set('.title', { opacity: 1 });
-  if (reduce) {
-    gsap.set('.spill', { opacity: 0.7 });
-    gsap.set('.cue', { display: 'none' });
-  } else {
-    gsap.timeline({
-      defaults: { ease: 'none' },
-      scrollTrigger: {
-        trigger: '.stage', start: 'top top', end: '+=240%', pin: true, anticipatePin: 1, scrub: true,
-        onUpdate: s => { target = Math.min(s.progress / 0.85, 1) * (N - 1); }
-      }
-    })
-      .to('.cue', { opacity: 0, duration: 0.08 }, 0)
-      .fromTo('.spill', { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.24)
-      .from('#t span', { opacity: 0, y: 40, filter: 'blur(16px)', stagger: 0.05, duration: 0.2 }, 0.32)
-      .from('#sub', { opacity: 0, letterSpacing: '1.1em', duration: 0.2 }, 0.52)
-      .from('#cta', { autoAlpha: 0, y: 10, duration: 0.12 }, 0.64)
-      .to('.spill', { opacity: 0.55, duration: 0.15 }, 0.85);
-  }
+  // Кадры листаются скроллом всегда: это движение управляет сам пользователь.
+  // При reduced-motion убираем только украшения (blur, сдвиг, разъезд букв) — остаются простые появления.
+  const fx = reduce ? {} : { y: 40, filter: 'blur(16px)' };
+  gsap.timeline({
+    defaults: { ease: 'none' },
+    scrollTrigger: {
+      trigger: '.stage', start: 'top top', end: '+=240%', pin: true, anticipatePin: 1, scrub: true,
+      onUpdate: s => { target = Math.min(s.progress / 0.85, 1) * (N - 1); }
+    }
+  })
+    .to('.cue', { opacity: 0, duration: 0.08 }, 0)
+    .fromTo('.spill', { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.24)
+    .from('#t span', { opacity: 0, ...fx, stagger: 0.05, duration: 0.2 }, 0.32)
+    .from('#sub', { opacity: 0, ...(reduce ? {} : { letterSpacing: '1.1em' }), duration: 0.2 }, 0.52)
+    .from('#cta', { autoAlpha: 0, ...(reduce ? {} : { y: 10 }), duration: 0.12 }, 0.64)
+    .to('.spill', { opacity: 0.55, duration: 0.15 }, 0.85);
 
   gsap.ticker.add(() => {
     cur += (target - cur) * 0.18;
