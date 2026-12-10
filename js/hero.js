@@ -54,26 +54,24 @@
   }
   addEventListener('resize', () => { shown = -1; });
 
-  // заголовок виден сразу: вступительная анимация идёт по загрузке, а не по скроллу
+  // сначала только машина; когда загораются фары (около 28% кадров) — по скроллу появляются буквы
+  gsap.set('.title', { opacity: 1 });
   if (reduce) {
-    gsap.set('.title', { opacity: 1 });
     gsap.set('.spill', { opacity: 0.7 });
+    gsap.set('.cue', { display: 'none' });
   } else {
-    gsap.set('.title', { opacity: 1 });
-    gsap.timeline({ delay: 0.15, defaults: { ease: 'power2.out' } })
-      .from('#t span', { opacity: 0, y: 40, filter: 'blur(16px)', stagger: 0.07, duration: 0.9 })
-      .from('#sub', { opacity: 0, letterSpacing: '1.1em', duration: 0.9 }, '-=0.5')
-      .from('#cta', { opacity: 0, y: 10, duration: 0.6 }, '-=0.4');
-
-    // скролл только листает кадры и разжигает свечение; scrub:true — без второго сглаживания
     gsap.timeline({
       defaults: { ease: 'none' },
       scrollTrigger: {
-        trigger: '.stage', start: 'top top', end: '+=220%', pin: true, anticipatePin: 1, scrub: true,
+        trigger: '.stage', start: 'top top', end: '+=240%', pin: true, anticipatePin: 1, scrub: true,
         onUpdate: s => { target = Math.min(s.progress / 0.85, 1) * (N - 1); }
       }
     })
-      .fromTo('.spill', { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0.1)
+      .to('.cue', { opacity: 0, duration: 0.08 }, 0)
+      .fromTo('.spill', { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.24)
+      .from('#t span', { opacity: 0, y: 40, filter: 'blur(16px)', stagger: 0.05, duration: 0.2 }, 0.32)
+      .from('#sub', { opacity: 0, letterSpacing: '1.1em', duration: 0.2 }, 0.52)
+      .from('#cta', { autoAlpha: 0, y: 10, duration: 0.12 }, 0.64)
       .to('.spill', { opacity: 0.55, duration: 0.15 }, 0.85);
   }
 
