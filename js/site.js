@@ -1,7 +1,7 @@
 (() => {
   const body = document.body;
   const menu = document.getElementById('menu'), bg = document.getElementById('bg');
-  const rest = [...document.querySelectorAll('#hero,#xray,main,footer')];
+  const rest = [...document.querySelectorAll('#hero,main,footer')];
   menu.innerHTML = document.getElementById('nav').innerHTML;
   menu.inert = true;
 
