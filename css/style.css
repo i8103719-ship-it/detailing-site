@@ -50,6 +50,84 @@ main{background:#050505;position:relative}
 h2{font-weight:200;font-size:clamp(2rem,6vw,5.2rem);line-height:1.05;text-transform:uppercase;letter-spacing:.02em;max-width:16em}
 h2 em{font-style:normal;color:var(--red-text)}
 .lead{margin-top:2.5rem;max-width:34em;color:#a8a8a8;font-weight:200;font-size:clamp(1rem,1.6vw,1.25rem);line-height:1.8}
+
+/* ==========================================================================
+   ABOUT — luxury editorial composition
+   (HTML unchanged: #about > .eyebrow + h2(em) + .lead; decor via pseudo-elements)
+   ========================================================================== */
+#about{position:relative;overflow:clip;display:grid;grid-template-columns:minmax(0,1fr);align-content:start}
+#about>*{position:relative;z-index:1}
+
+/* eyebrow: red tick + running hairline */
+#about .eyebrow{display:flex;align-items:center;gap:1.2rem;margin-bottom:clamp(2.2rem,6vh,4rem)}
+#about .eyebrow::before{content:"";width:3.5rem;height:1px;background:var(--red);flex:none}
+#about .eyebrow::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#2e2e2e,transparent 85%)}
+
+/* headline */
+#about h2{
+ max-width:12.5em;font-weight:200;line-height:1;letter-spacing:.015em;
+ font-size:clamp(2.25rem,9.4vw,3.6rem);
+ text-wrap:balance;
+}
+#about h2 em{position:relative;display:inline-block;font-weight:300;letter-spacing:.03em;padding-bottom:.08em}
+#about h2 em::after{
+ content:"";position:absolute;left:0;right:0;bottom:-.04em;height:1px;
+ background:linear-gradient(90deg,var(--red),rgba(229,9,20,.15));transform-origin:0 50%;
+}
+
+/* lead: ruled column with a red marker, first line brighter */
+#about .lead{
+ margin-top:clamp(2.6rem,7vh,4.5rem);max-width:30em;
+ padding-left:clamp(1.2rem,3vw,2.4rem);border-left:1px solid #242424;
+ font-size:clamp(1rem,2.2vw,1.2rem);line-height:1.9;
+}
+#about .lead::before{content:"";position:absolute;left:-1px;top:0;width:1px;height:4.2rem;background:var(--red)}
+#about .lead::first-line{color:#ededed;letter-spacing:.02em}
+
+/* backdrop: concentric rings with a faint red light sweep (wheel / lens / gauge) */
+#about::before{
+ content:"";position:absolute;z-index:0;pointer-events:none;
+ right:-38vw;top:6vh;width:clamp(300px,100vw,760px);aspect-ratio:1;border-radius:50%;
+ background:
+  conic-gradient(from 190deg,transparent 0,rgba(229,9,20,.26) 40deg,transparent 78deg),
+  repeating-radial-gradient(circle,transparent 0 21px,rgba(255,255,255,.065) 21px 22px);
+ -webkit-mask:radial-gradient(circle,#000 24%,transparent 70%);mask:radial-gradient(circle,#000 24%,transparent 70%);
+ opacity:.8;
+}
+
+/* side label, desktop only */
+#about::after{display:none}
+
+/* tablet */
+@media (min-width:700px){
+ #about h2{font-size:clamp(3rem,8vw,5.2rem)}
+ #about .lead{max-width:32em;margin-left:clamp(0rem,8vw,6rem)}
+ #about::before{right:-14vw;top:8vh}
+}
+
+/* desktop: asymmetric 12-column spread */
+@media (min-width:1024px){
+ #about{grid-template-columns:repeat(12,minmax(0,1fr))}
+ #about .eyebrow{grid-column:1/-1}
+ #about h2{grid-column:1/11;max-width:none;font-size:clamp(4rem,6.6vw,6.4rem)}
+ #about .lead{grid-column:6/12;margin-left:0;margin-top:clamp(3.5rem,10vh,7rem);font-size:clamp(1.1rem,1.4vw,1.3rem)}
+ #about::before{left:-8vw;right:auto;top:auto;bottom:-6vh;width:clamp(420px,40vw,640px);
+  -webkit-mask:radial-gradient(circle,#000 28%,transparent 70%);mask:radial-gradient(circle,#000 28%,transparent 70%)}
+ #about::after{
+  display:block;content:"Noir Detailing";content:"Noir Detailing"/"";
+  position:absolute;right:clamp(.8rem,2vw,2rem);top:calc(16vh + 4rem);z-index:1;pointer-events:none;
+  writing-mode:vertical-rl;font-size:.62rem;letter-spacing:.6em;text-transform:uppercase;color:#5e5e5e;
+  padding-bottom:6rem;background:linear-gradient(var(--red),#2a2a2a 60%,transparent) 50% 100%/1px 5rem no-repeat;
+ }
+}
+
+/* scroll-driven underline draw where supported; static line elsewhere */
+@supports (animation-timeline:view()){
+ @media (prefers-reduced-motion:no-preference){
+  #about h2 em::after{animation:about-draw linear both;animation-timeline:view();animation-range:entry 30% cover 40%}
+  @keyframes about-draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+ }
+}
 /* ==========================================================================
    SERVICES — luxury editorial layout
    (HTML structure unchanged: li > .n + div(h3,p) + img)
